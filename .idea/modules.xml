@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/AmazonE2E.iml" filepath="$PROJECT_DIR$/.idea/AmazonE2E.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../BackendAutomation/.idea/BackendAutomation.iml" filepath="$PROJECT_DIR$/../BackendAutomation/.idea/BackendAutomation.iml" />
+      <module fileurl="file://$USER_HOME$/Desktop/Playwright_Python/.idea/Playwright_Python.iml" filepath="$USER_HOME$/Desktop/Playwright_Python/.idea/Playwright_Python.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../PytestPython/.idea/PytestPython.iml" filepath="$PROJECT_DIR$/../PytestPython/.idea/PytestPython.iml" />
+    </modules>
+  </component>
+</project>
