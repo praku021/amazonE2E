@@ -5,24 +5,12 @@ pipeline {
         VENV = "venv"
     }
 
-    options {
-        timestamps()
-    }
-
     stages {
-
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
-
         stage('Setup Python Environment') {
             steps {
-                sh '''
-                    python3 --version
-                    python3 -m venv $VENV
-                    . $VENV/bin/activate
+                bat '''
+                    python -m venv %VENV%
+                    %VENV%\\Scripts\\activate
                     pip install --upgrade pip
                     pip install -r requirements.txt
                 '''
@@ -31,23 +19,18 @@ pipeline {
 
         stage('Install Playwright Browsers') {
             steps {
-                sh '''
-                    . $VENV/bin/activate
-                    playwright install --with-deps
+                bat '''
+                    %VENV%\\Scripts\\activate
+                    playwright install
                 '''
             }
         }
 
         stage('Run Pytest') {
             steps {
-                sh '''
-                    . $VENV/bin/activate
-                    pytest tests/ \
-                        --browser chromium \
-                        --headless \
-                        --html=report.html \
-                        --self-contained-html \
-                        --junitxml=results.xml
+                bat '''
+                    %VENV%\\Scripts\\activate
+                    pytest tests/ --browser chromium --headless --html=report.html --junitxml=results.xml
                 '''
             }
         }
